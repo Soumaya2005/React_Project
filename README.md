@@ -1,70 +1,150 @@
-# Getting Started with Create React App
+# 📄 Application de Gestion des Factures
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+Une application React complète pour la gestion des factures avec Material UI, Firebase et JSON Server.
 
-## Available Scripts
+## ✨ Fonctionnalités
 
-In the project directory, you can run:
+### Pour les Comptables (USER)
+- 📊 Dashboard personnel avec KPIs
+- 📋 Liste des factures avec filtrage
+- 📍 Suivi des factures (date dépôt, encaissement, type virement)
+- 📄 Téléchargement PDF des factures
 
-### `npm start`
+### Pour les Administrateurs (ADMIN)
+- 👨‍💼 Dashboard global avec statistiques
+- 📈 Graphiques de CA mensuel et distribution des statuts
+- ✅ Validation/Rejet des factures
+- ⚙️ Gestion des articles et catégories
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+## 🚀 Installation
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+### Prérequis
+- Node.js (v14+)
+- npm ou yarn
 
-### `npm test`
+### Étapes d'installation
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+```bash
+# Installer les dépendances
+npm install
 
-### `npm run build`
+# Démarrer l'application
+npm start
+```
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+L'application s'ouvrira sur `http://localhost:3000`
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+## 🔐 Comptes de Test
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+### Comptable
+- Email: `user@email.com`
+- Mot de passe: `password123`
 
-### `npm run eject`
+### Administrateur
+- Email: `admin@email.com`
+- Mot de passe: `password123`
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+## 📁 Structure du Projet
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+```
+src/
+├── components/          # Composants réutilisables
+│   ├── Layout.js
+│   ├── StatCard.js
+│   └── StatusBadge.js
+├── pages/              # Pages de l'application
+│   ├── LoginPage.js
+│   ├── UserDashboard.js
+│   ├── AdminDashboard.js
+│   ├── InvoiceListPage.js
+│   ├── TrackingPage.js
+│   ├── ValidationPage.js
+│   └── SettingsPage.js
+├── contexts/           # Contextes React
+│   └── AuthContext.js
+├── routes/             # Configuration des routes
+├── theme/              # Thème Material UI
+├── utils/              # Fonctions utilitaires
+└── App.js
+```
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+## 🎨 Technologies
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+- React
+- Material UI
+- React Router
+- Recharts (Graphiques)
+- Firebase (À configurer)
+- jsPDF (À intégrer)
 
-## Learn More
+## 📊 Pages Principales
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+### Login
+- Authentification avec rôle (USER/ADMIN)
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+### User Dashboard
+- KPIs: Total factures, Encaissé, En attente
+- Liste des factures récentes
+- Suivi en temps réel
 
-### Code Splitting
+### Admin Dashboard
+- Graphiques: CA mensuel, Distribution des statuts
+- Table complète des factures
+- Vue d'ensemble globale
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+### Invoice List
+- Recherche et filtrage par statut
+- Affichage détaillé
+- Téléchargement PDF
 
-### Analyzing the Bundle Size
+### Tracking
+- Édition des dates (dépôt, encaissement)
+- Type de virement
+- Mise à jour du statut
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+### Validation
+- Liste des factures en attente
+- Approuver/Rejeter
+- Confirmation d'action
 
-### Making a Progressive Web App
+### Settings
+- CRUD Articles
+- CRUD Catégories
+- Gestion des paramètres
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+## 🔒 Routes Protégées
 
-### Advanced Configuration
+- `/dashboard-user` - Comptable uniquement
+- `/dashboard-admin` - Admin uniquement
+- `/invoices` - Connecté requis
+- `/tracking` - Comptable uniquement
+- `/validation` - Admin uniquement
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+## 🚀 Commandes
 
-### Deployment
+```bash
+npm start          # Démarrer en développement
+npm run build      # Créer une build production
+npm test           # Lancer les tests
+npm run eject      # Éjecter (non recommandé)
+```
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
+## 📝 Notes de Développement
 
-### `npm run build` fails to minify
+Cette partie du projet couvre:
+- ✅ Layout et Navigation
+- ✅ Système de routage
+- ✅ Authentification
+- ✅ Dashboards utilisateur et admin
+- ✅ Gestion des factures
+- ✅ Thème Material UI
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+À intégrer avec votre partie:
+- Configuration Firebase
+- Services d'API
+- Génération de PDF
+- Formulaires avancés (Formik + Yup)
+
+---
+
+**Projet de binôme - Votre partie: UI/Frontend**
